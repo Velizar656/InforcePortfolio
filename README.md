@@ -1,15 +1,20 @@
-# INFORCE: Моето интерактивно портфолио
+# INFORCE Interactive Portfolio
 
-Статичен уебсайт на български език за представяне на Велизар Синапов и поддържане на личен учебен план за кандидатурата му в стажантската програма на INFORCE, направление „Програмиране“.
+A static portfolio website created for Velizar Sinapov's application to the INFORCE Programming Internship. It includes a personal portfolio and learning plan, plus two functional pages: Food.app and Weather.app.
 
-## Технологии
+## Improvements for the assignment
 
-- HTML5 за структурата;
-- CSS3 за responsive дизайна и светла/тъмна тема;
-- Vanilla JavaScript за интерактивността;
-- `localStorage` в браузъра за данните.
+- Refined the interface with responsive layouts, shared navigation, active-page indicators, and a light/dark theme available on every page.
+- Added **Food.app**, a recipe search page that displays up to five meals with images, categories, and expandable cooking instructions.
+- Added **Weather.app**, a city search page showing current conditions and daily minimum/maximum temperatures.
+- Kept the interactive learning plan with three initial goals, add/edit/delete actions, completion status, filters, validation, and progress indicators.
 
-## Структура
+## Technology and project structure
+
+- HTML5, CSS3, and vanilla JavaScript; no external libraries or runtime dependencies.
+- Goals and the selected theme are saved in browser `localStorage`.
+- HTML, styles, API access, page behavior, and shared navigation are separated into their respective files and folders.
+- User-provided goal text is rendered with `textContent`; editing and deletion use accessible in-page dialogs.
 
 ```text
 inforce-portfolio/
@@ -40,49 +45,45 @@ inforce-portfolio/
 └── SOURCES.md
 ```
 
-## Стартиране
+## API integrations
 
-1. Отворете папката `inforce-portfolio` в терминал.
-2. Стартирайте локален HTTP сървър за статични файлове (например с Python: `python -m http.server 8000`).
-3. Отворете `http://localhost:8000` в браузър. Food.app и Weather.app изискват интернет връзка.
+- **TheMealDB** — Food.app calls the public `search.php?s=` endpoint without an API key. Search terms should be entered in English. Results include up to five recipes with an image, name, category, and instructions.
+- **Open-Meteo** — Weather.app uses the Geocoding API to find a city and the Forecast API to retrieve current and daily weather data. No API key is required; temperatures are shown in Celsius.
 
-## Публикувана версия
+Both API pages include a **Refresh** action that clears the search and results and returns the page to its initial state.
 
-Сайтът е публикуван във Vercel: [inforce-portfolio.vercel.app](https://inforce-portfolio.vercel.app/).
+## Technical decisions
 
-## Основни възможности
+- The site uses static HTML, CSS, and JavaScript so it can be hosted without a server-side application or build step.
+- Shared navigation and theme behavior live in `components/navigation/`; page-specific API requests and rendering are kept in separate modules.
+- `localStorage` keeps the learning plan and theme between visits in the same browser. Learning goals are not synchronized between devices.
+- The API providers were selected because the required public endpoints can be used without API keys.
 
-- Кратко лично представяне, интереси, мотивация и компактно представяне на знанията.
-- Три начални учебни цели: групова разработка, работа в програмистки екип и самостоятелна разработка на проекти. Всяка включва описание и първа стъпка.
-- Добавяне, редактиране, завършване, връщане в активно състояние и изтриване на цели с потвърждение.
-- Валидация за празни, съставени от интервали и дублирани цели (без значение от главни/малки букви).
-- Филтри „Всички“, „Активни“ и „Завършени“.
-- Броячи, процент и лента за напредък върху **всички** цели.
-- Светла и тъмна тема, която се запазва.
-- Споделена адаптивна навигация във всички страници с активна връзка и постоянен контрол за светла/тъмна тема.
-- Food.app търси по английско име в публичното API на TheMealDB и показва до пет рецепти със снимка, име, категория и разгъваеми инструкции. **Refresh** изчиства търсенето и връща началния изглед.
-- Weather.app намира град чрез Open-Meteo Geocoding и използва Forecast API за текуща температура, дневни минимум и максимум, състояние, влажност и вятър. **Refresh** изчиства търсенето и прогнозата.
-- Food.app и Weather.app споделят оформлението на търсачката и имат отделни цветни акценти върху синя фонова композиция.
-- HTML, CSS и JavaScript са разделени в страниците, стиловете и компонентните папки `components/foodManagerAi`, `components/weatherManagerAi`, `components/mainPage` и `components/navigation`.
+## Run locally
 
-## Как работи `localStorage`
+From the project directory, start any static HTTP server. For example:
 
-`localStorage` е малко хранилище, предоставено от браузъра за конкретния сайт. Приложението пази целите като JSON под ключ `inforcePortfolioGoals`, а темата под `inforcePortfolioTheme`. При първо отваряне ключът с целите липсва и се записват трите начални цели. При следващи отваряния се използва запазеният списък — включително празен списък след изтриване на всички цели. Ако запазените данни са невалидни, приложението безопасно показва празен списък.
+```bash
+python -m http.server 8000
+```
 
-## Как работят филтрите и напредъкът
+Then open `http://localhost:8000`. Food.app and Weather.app require an internet connection to retrieve live API data.
 
-Избраният филтър променя само списъка, който се вижда на екрана. Функцията `getFilteredGoals()` връща подходящите цели. Процентът се изчислява отделно в `renderProgress()` с формулата `(завършени / всички) × 100`, затова не се влияе от филтъра. Когато няма цели, стойността е `0%` и няма деление на нула.
+## Public deployment
 
-## Кратко обяснение на JavaScript функциите
+- Live website: [inforce-portfolio.vercel.app](https://inforce-portfolio.vercel.app/)
+- Source code: [github.com/Velizar656/InforcePortfolio](https://github.com/Velizar656/InforcePortfolio)
 
-- `loadGoals()` прочита целите от `localStorage`; само ако липсват записани данни, добавя началните три. При актуализация мигрира непроменените стари начални цели и запазва статуса им. Редактираните и изтритите цели не се презаписват или добавят повторно.
-- `addGoal()` почиства въведения текст, проверява го и добавя нова цел.
-- `normalizeGoal()` прави текста удобен за проверка на дубликати чрез премахване на крайни интервали и малки букви.
-- `updateGoalStatus()` сменя състоянието активна/завършена.
-- `editGoal()` отваря вграден диалог за промяна на текст и проверява за празна или дублирана цел.
-- Изтриването използва вграден диалог за потвърждение и премахва целта само след съгласие.
-- `renderGoals()` рисува заглавията, описанията и първите стъпки чрез DOM методи и `textContent`, а не чрез `innerHTML`.
-- `renderProgress()` изчислява и показва броячи, процент и лента.
-- `components/navigation/navigation.js` създава общата навигация, маркира активната страница и управлява темата на всички страници.
+## Tests performed
 
-Тези функции са малки и с по една ясна отговорност. След всяка промяна `render()` обновява екрана.
+- Ran `node --check` on all JavaScript files in `components/`.
+- Manually checked the initial learning goals, adding and validating goals, duplicate detection, editing, confirmed and cancelled deletion, status changes, filters, progress calculations, and persistence after reload.
+- Checked that HTML-like goal text is displayed as text instead of being inserted as markup.
+- Tested Food.app with a valid search (`chicken`), a search with no results, recipe instructions, and **Refresh**.
+- Tested Weather.app with a valid city (`Sofia`), an invalid city, the displayed weather values, and **Refresh**.
+- Checked navigation and theme persistence across pages.
+- Reviewed responsive layouts at the viewport widths listed in [TESTS.md](TESTS.md).
+
+## AI assistance
+
+Codex was used to support implementation. I reviewed the source code and manually tested the project, and I am prepared to explain its main functions and technical decisions.
