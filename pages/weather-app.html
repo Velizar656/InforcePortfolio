@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Weather.app – приложение за времето.">
+  <title>Weather.app | INFORCE</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/apps.css">
+  <link rel="stylesheet" href="../css/weather-app.css">
+  <link rel="stylesheet" href="../components/navigation/navigation.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="../index.html" aria-label="Към началото">IN<span>FORCE</span><small>ПОРТФОЛИО</small></a>
+    </div>
+  </header>
+  <main class="app-page app-page-weather">
+    <section class="app-hero">
+      <div class="container app-hero-content">
+        <span class="app-hero-icon" aria-hidden="true">🌤️</span>
+        <div class="app-hero-copy">
+          <p class="app-kicker">INFORCE · APP STUDIO</p>
+          <h1>Weather.app</h1>
+          <p>Времето около теб — ясно и навреме.</p>
+        </div>
+        <span class="app-hero-tag">LIVE WEATHER</span>
+      </div>
+    </section>
+    <section class="section container app-content">
+    <div class="app-section-heading"><h2>Прогноза за твоя град</h2><p>Текущи условия и дневни температури.</p></div>
+    <form class="app-search" id="weather-search-form" role="search">
+      <label for="city-query">Име на град</label>
+      <div class="app-search-row">
+        <input id="city-query" name="city" type="search" maxlength="80" placeholder="Например: Смолян" autocomplete="off">
+        <button class="button button-primary" type="submit">Search</button>
+        <button class="button app-refresh" id="weather-refresh" type="button">Refresh</button>
+      </div>
+      <p class="app-search-hint">Данни от Open-Meteo · температура в °C</p>
+    </form>
+    <p class="app-status" id="weather-status" role="status" aria-live="polite">Въведи име на град, за да започнеш.</p>
+    <section class="weather-results" id="weather-results" aria-live="polite" aria-label="Прогноза за времето"></section>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">INFORCE Portfolio · Велизар Синапов</div></footer>
+  <script defer src="../components/weatherManagerAi/api/open-meteo.js"></script>
+  <script defer src="../components/weatherManagerAi/weatherManager/app.js"></script>
+  <script defer src="../components/navigation/navigation.js"></script>
+</body>
+</html>

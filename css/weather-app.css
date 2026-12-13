@@ -1,0 +1,127 @@
+.weather-results {
+  max-width: 900px;
+}
+
+.weather-panel {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.weather-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(20px, 5vw, 36px);
+  background: linear-gradient(130deg, #1b3c9b, #2856d9 55%, #4870e9);
+  color: #fff;
+}
+
+.weather-city {
+  margin: 0;
+  font-size: clamp(1.35rem, 5vw, 2rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.weather-condition {
+  margin: 8px 0 0;
+  color: #e9eeff;
+  font-size: 1rem;
+}
+
+.weather-temperature {
+  flex: none;
+  margin: 0;
+  font-size: clamp(3rem, 13vw, 5.5rem);
+  font-weight: 750;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+.weather-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: clamp(16px, 4vw, 28px);
+}
+
+.weather-metric {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 9px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.weather-metric-icon {
+  grid-row: span 2;
+  font-size: 1.2rem;
+}
+
+.weather-metric-label {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+.weather-metric-value {
+  min-width: 0;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.weather-attribution {
+  margin: 0;
+  padding: 0 clamp(16px, 4vw, 28px) 18px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: right;
+}
+
+@media (max-width: 680px) {
+  .weather-heading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .weather-condition {
+    font-size: 0.94rem;
+  }
+
+  .weather-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .weather-metric {
+    padding: 12px 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .weather-heading {
+    flex-direction: column-reverse;
+  }
+
+  .weather-temperature {
+    font-size: 3.8rem;
+  }
+
+  .weather-metric {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .weather-metric-icon {
+    grid-row: auto;
+  }
+}

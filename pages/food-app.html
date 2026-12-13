@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Food.app – приложение за рецепти.">
+  <title>Food.app | INFORCE</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/apps.css">
+  <link rel="stylesheet" href="../css/food-app.css">
+  <link rel="stylesheet" href="../components/navigation/navigation.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="../index.html" aria-label="Към началото">IN<span>FORCE</span><small>ПОРТФОЛИО</small></a>
+    </div>
+  </header>
+  <main class="app-page app-page-food">
+    <section class="app-hero">
+      <div class="container app-hero-content">
+        <span class="app-hero-icon" aria-hidden="true">🍲</span>
+        <div class="app-hero-copy">
+          <p class="app-kicker">INFORCE · APP STUDIO</p>
+          <h1>Food.app</h1>
+          <p>Открий следващото си любимо ястие.</p>
+        </div>
+        <span class="app-hero-tag">RECIPE FINDER</span>
+      </div>
+    </section>
+    <section class="section container app-content">
+    <div class="app-section-heading"><h2>Търсене на рецепти</h2><p>Разгледай до пет предложения от TheMealDB.</p></div>
+    <form class="app-search" id="food-search-form" role="search">
+      <label for="food-query">Име на храна или ястие</label>
+      <div class="app-search-row">
+        <input id="food-query" name="food" type="search" maxlength="80" placeholder="Например: chicken" autocomplete="off">
+        <button class="button button-primary" type="submit">Търси</button>
+        <button class="button app-refresh" id="food-refresh" type="button">Refresh</button>
+      </div>
+      <p class="app-search-hint">Въведи името на ястието на английски. Рецептите се зареждат от публичното API на TheMealDB.</p>
+    </form>
+    <p class="app-status" id="food-status" role="status" aria-live="polite">Въведи име на ястие, за да започнеш.</p>
+    <section class="meal-grid" id="meal-results" aria-label="Резултати от търсенето"></section>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">INFORCE Portfolio · Велизар Синапов</div></footer>
+  <script defer src="../components/foodManagerAi/api/themealdb.js"></script>
+  <script defer src="../components/foodManagerAi/foodManager/app.js"></script>
+  <script defer src="../components/navigation/navigation.js"></script>
+</body>
+</html>

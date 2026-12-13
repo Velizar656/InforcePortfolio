@@ -6,14 +6,13 @@
   <meta name="description" content="Интерактивно портфолио и учебен план за кандидатстване в INFORCE.">
   <title>Моето портфолио | INFORCE</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/goal-dialog.css">
+  <link rel="stylesheet" href="components/navigation/navigation.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-content">
       <a class="brand" href="#nachalo" aria-label="Към началото">IN<span>FORCE</span><small>ПОРТФОЛИО</small></a>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Включи тъмна тема" aria-pressed="false">
-        <span aria-hidden="true">◐</span><span class="theme-label">Тъмна тема</span>
-      </button>
     </div>
   </header>
 
@@ -113,7 +112,32 @@
     </section>
   </main>
 
+  <dialog id="goal-edit-dialog" class="goal-dialog" aria-labelledby="goal-edit-title">
+    <form id="goal-edit-form" novalidate>
+      <h2 id="goal-edit-title">Редактиране на учебна цел</h2>
+      <label for="goal-edit-input">Заглавие на целта</label>
+      <input id="goal-edit-input" type="text" maxlength="180" autocomplete="off">
+      <p id="goal-edit-message" class="dialog-message" role="alert" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button id="goal-edit-cancel" class="icon-button" type="button">Отказ</button>
+        <button class="button button-primary" type="submit">Запази</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="goal-delete-dialog" class="goal-dialog" aria-labelledby="goal-delete-title">
+    <div>
+      <h2 id="goal-delete-title">Изтриване на учебна цел</h2>
+      <p id="goal-delete-message"></p>
+      <div class="dialog-actions">
+        <button id="goal-delete-cancel" class="icon-button" type="button">Отказ</button>
+        <button id="goal-delete-confirm" class="button button-primary dialog-delete" type="button">Изтрий</button>
+      </div>
+    </div>
+  </dialog>
+
   <footer class="site-footer"><div class="container">INFORCE Portfolio · Велизар Синапов</div></footer>
-  <script src="js/app.js"></script>
+  <script src="components/mainPage/app.js"></script>
+  <script defer src="components/navigation/navigation.js"></script>
 </body>
 </html>

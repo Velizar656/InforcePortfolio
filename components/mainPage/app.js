@@ -1,5 +1,5 @@
-// Данните се пазят в един ключ, за да не се смесват с други сайтове.
-const STORAGE_KEYS = { goals: "inforcePortfolioGoals", theme: "inforcePortfolioTheme" };
+// Keep application data in a site-specific storage key.
+const STORAGE_KEYS = { goals: "inforcePortfolioGoals" };
 
 const defaultGoals = [
   { id: "default-javascript", text: "Групова разработка", description: "Да се науча да планирам и реализирам проекти съвместно с други хора, като разпределяме задачите и работим за постигането на общ резултат.", firstStep: "Участие в разработването на малък групов проект с предварително разпределени задачи.", completed: false },
@@ -16,11 +16,16 @@ const elements = {
   form: document.querySelector("#goal-form"), input: document.querySelector("#goal-input"), message: document.querySelector("#form-message"),
   list: document.querySelector("#goal-list"), total: document.querySelector("#total-goals"), completed: document.querySelector("#completed-goals"),
   percent: document.querySelector("#progress-percent"), progressBar: document.querySelector("#progress-bar"), filters: document.querySelectorAll(".filter-button"),
-  themeToggle: document.querySelector("#theme-toggle"), themeLabel: document.querySelector(".theme-label")
+  editDialog: document.querySelector("#goal-edit-dialog"), editForm: document.querySelector("#goal-edit-form"), editInput: document.querySelector("#goal-edit-input"),
+  editMessage: document.querySelector("#goal-edit-message"), editCancel: document.querySelector("#goal-edit-cancel"),
+  deleteDialog: document.querySelector("#goal-delete-dialog"), deleteMessage: document.querySelector("#goal-delete-message"),
+  deleteCancel: document.querySelector("#goal-delete-cancel"), deleteConfirm: document.querySelector("#goal-delete-confirm")
 };
 
 let goals = loadGoals();
 let activeFilter = "all";
+let editingGoalId = null;
+let deletingGoalId = null;
 
 function canUseStorage() {
   try { localStorage.setItem("inforceStorageCheck", "1"); localStorage.removeItem("inforceStorageCheck"); return true; } catch (error) { return false; }
@@ -61,20 +66,52 @@ function updateGoalStatus(id) { goals = goals.map((goal) => goal.id === id ? { .
 function editGoal(id) {
   const goal = goals.find((item) => item.id === id);
   if (!goal) return;
-  const enteredText = window.prompt("Редактирайте учебната цел:", goal.text);
-  if (enteredText === null) return;
-  const goalText = enteredText.trim();
-  if (!goalText) { showMessage("Моля, въведете учебна цел. Полето не може да е празно."); return; }
-  const duplicateExists = goals.some((item) => item.id !== id && normalizeGoal(item.text) === normalizeGoal(goalText));
-  if (duplicateExists) { showMessage("Тази учебна цел вече е добавена."); return; }
-  goals = goals.map((item) => item.id === id ? { ...item, text: goalText } : item);
-  saveGoals(); showMessage(""); render();
+  editingGoalId = id;
+  elements.editInput.value = goal.text;
+  elements.editMessage.textContent = "";
+  elements.editDialog.showModal();
+  elements.editInput.focus();
 }
 
 function deleteGoal(id) {
   const goal = goals.find((item) => item.id === id);
   if (!goal) return;
-  if (window.confirm(`Сигурни ли сте, че искате да изтриете целта „${goal.text}“?`)) { goals = goals.filter((item) => item.id !== id); saveGoals(); render(); }
+  deletingGoalId = id;
+  elements.deleteMessage.textContent = `Сигурни ли сте, че искате да изтриете целта „${goal.text}“?`;
+  elements.deleteDialog.showModal();
+}
+
+function saveEditedGoal(event) {
+  event.preventDefault();
+  const goalText = elements.editInput.value.trim();
+  if (!goalText) { elements.editMessage.textContent = "Моля, въведете учебна цел. Полето не може да е празно."; return; }
+  const duplicateExists = goals.some((item) => item.id !== editingGoalId && normalizeGoal(item.text) === normalizeGoal(goalText));
+  if (duplicateExists) { elements.editMessage.textContent = "Тази учебна цел вече е добавена."; return; }
+  goals = goals.map((item) => item.id === editingGoalId ? { ...item, text: goalText } : item);
+  saveGoals();
+  elements.editDialog.close();
+  editingGoalId = null;
+  showMessage("");
+  render();
+}
+
+function confirmDeleteGoal() {
+  if (deletingGoalId === null) return;
+  goals = goals.filter((item) => item.id !== deletingGoalId);
+  saveGoals();
+  elements.deleteDialog.close();
+  deletingGoalId = null;
+  render();
+}
+
+function cancelEdit() {
+  elements.editDialog.close();
+  editingGoalId = null;
+}
+
+function cancelDelete() {
+  elements.deleteDialog.close();
+  deletingGoalId = null;
 }
 
 function getFilteredGoals() {
@@ -118,11 +155,10 @@ function renderProgress() {
 function renderFilters() { elements.filters.forEach((button) => { const selected = button.dataset.filter === activeFilter; button.classList.toggle("is-active", selected); button.setAttribute("aria-pressed", String(selected)); }); }
 function render() { renderGoals(); renderProgress(); renderFilters(); }
 
-function applyTheme(theme) { const darkTheme = theme === "dark"; document.body.classList.toggle("dark-theme", darkTheme); elements.themeToggle.setAttribute("aria-pressed", String(darkTheme)); elements.themeToggle.setAttribute("aria-label", darkTheme ? "Включи светла тема" : "Включи тъмна тема"); elements.themeLabel.textContent = darkTheme ? "Светла тема" : "Тъмна тема"; }
-function loadTheme() { const savedTheme = canUseStorage() ? localStorage.getItem(STORAGE_KEYS.theme) : null; applyTheme(savedTheme === "dark" ? "dark" : "light"); }
-function toggleTheme() { const nextTheme = document.body.classList.contains("dark-theme") ? "light" : "dark"; applyTheme(nextTheme); if (canUseStorage()) localStorage.setItem(STORAGE_KEYS.theme, nextTheme); }
-
 elements.form.addEventListener("submit", addGoal);
 elements.filters.forEach((button) => button.addEventListener("click", () => { activeFilter = button.dataset.filter; render(); }));
-elements.themeToggle.addEventListener("click", toggleTheme);
-loadTheme(); render();
+elements.editForm.addEventListener("submit", saveEditedGoal);
+elements.editCancel.addEventListener("click", cancelEdit);
+elements.deleteCancel.addEventListener("click", cancelDelete);
+elements.deleteConfirm.addEventListener("click", confirmDeleteGoal);
+render();

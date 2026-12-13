@@ -1,0 +1,61 @@
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+  gap: 18px;
+}
+
+.meal-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 14px 38px rgba(20, 39, 83, 0.1);
+}
+
+.meal-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--surface-soft);
+}
+
+.meal-content {
+  padding: 18px;
+}
+
+.meal-category {
+  margin: 0 0 5px;
+  color: #9c6915;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.meal-title {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.meal-instructions {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.meal-instructions summary {
+  color: var(--text);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.meal-instructions p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

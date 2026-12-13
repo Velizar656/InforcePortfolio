@@ -1,0 +1,91 @@
+.goal-dialog {
+  width: min(520px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.goal-dialog::backdrop {
+  background: rgba(10, 22, 46, 0.58);
+  backdrop-filter: blur(3px);
+}
+
+.goal-dialog form,
+.goal-dialog > div {
+  padding: clamp(20px, 5vw, 28px);
+}
+
+.goal-dialog h2 {
+  margin: 0 0 18px;
+  font-size: clamp(1.25rem, 5vw, 1.55rem);
+  line-height: 1.25;
+}
+
+.goal-dialog label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 750;
+}
+
+.goal-dialog input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.goal-dialog input:focus {
+  outline: 3px solid color-mix(in srgb, var(--primary) 25%, transparent);
+  border-color: var(--primary);
+}
+
+.goal-dialog > div > p {
+  margin: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.dialog-message {
+  min-height: 1.5em;
+  margin: 8px 0 0;
+  color: var(--danger);
+  font-weight: 650;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.dialog-delete {
+  background: #bc3452;
+  color: #fff;
+}
+
+.dialog-delete:hover {
+  background: #982941;
+}
+
+@media (max-width: 420px) {
+  .dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .dialog-actions .button,
+  .dialog-actions .icon-button {
+    width: 100%;
+    min-height: 44px;
+  }
+}
